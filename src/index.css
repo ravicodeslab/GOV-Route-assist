@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-navy: #0F172A;
+  --color-teal: #14B8A6;
+  --color-gold: #F59E0B;
+  --color-bg-light: #F1F5F9;
+  
+  --color-navy-dark: #0F172A;
+  --color-navy-medium: #1E293B;
+  --color-clay-teal: #14B8A6;
+  --color-clay-gold: #F59E0B;
+  --color-clay-bg: #F8FAFC;
+}
+
+/* Base body styles */
+body {
+  font-family: var(--font-sans);
+  background-color: #F1F5F9;
+  color: #0F172A;
+  overflow-x: hidden;
+}
+
+/* Bento Grid clay cards layout */
+.clay-card-light {
+  background: #FFFFFF;
+  border-radius: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 
+    12px 16px 30px rgba(100, 116, 139, 0.12),
+    -12px -16px 30px rgba(255, 255, 255, 0.95),
+    inset 3px 3px 8px rgba(255, 255, 255, 0.8),
+    inset -3px -3px 8px rgba(100, 116, 139, 0.08);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.clay-card-light:active:not(.no-press) {
+  box-shadow: 
+    4px 6px 12px rgba(100, 116, 139, 0.1),
+    -4px -6px 12px rgba(255, 255, 255, 0.9),
+    inset 6px 6px 14px rgba(100, 116, 139, 0.12),
+    inset -6px -6px 14px rgba(255, 255, 255, 0.8);
+  transform: scale(0.96);
+}
+
+.clay-card-dark {
+  background: #1E293B;
+  border-radius: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 
+    12px 16px 30px rgba(0, 0, 0, 0.35),
+    -12px -16px 30px rgba(255, 255, 255, 0.01),
+    inset 3px 3px 8px rgba(255, 255, 255, 0.12),
+    inset -3px -3px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.clay-card-dark:active:not(.no-press) {
+  box-shadow: 
+    4px 6px 12px rgba(0, 0, 0, 0.3),
+    -4px -6px 12px rgba(255, 255, 255, 0.01),
+    inset 6px 6px 14px rgba(0, 0, 0, 0.4),
+    inset -6px -6px 14px rgba(255, 255, 255, 0.1);
+  transform: scale(0.96);
+}
+
+/* Clay puffy colorful accents */
+.clay-card-teal-puffy {
+  background: #EAFDF8;
+  border-radius: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  color: #0F5E54;
+  box-shadow: 
+    8px 12px 24px rgba(20, 184, 166, 0.14),
+    inset 5px 5px 10px rgba(255, 255, 255, 0.95),
+    inset -5px -5px 12px rgba(20, 184, 166, 0.16);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.clay-card-teal-puffy-dark {
+  background: #093E37;
+  border-radius: 28px;
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  color: #2DD4BF;
+  box-shadow: 
+    8px 12px 24px rgba(0, 0, 0, 0.3),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.12),
+    inset -4px -4px 10px rgba(0, 0, 0, 0.5);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.clay-card-indigo-puffy {
+  background: #EEF2FF;
+  border-radius: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  color: #3730A3;
+  box-shadow: 
+    8px 12px 24px rgba(99, 102, 241, 0.14),
+    inset 5px 5px 10px rgba(255, 255, 255, 0.95),
+    inset -5px -5px 12px rgba(99, 102, 241, 0.16);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.clay-card-indigo-puffy-dark {
+  background: #1E1B4B;
+  border-radius: 28px;
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  color: #818CF8;
+  box-shadow: 
+    8px 12px 24px rgba(0, 0, 0, 0.3),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.12),
+    inset -4px -4px 10px rgba(0, 0, 0, 0.5);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.clay-card-amber-puffy {
+  background: #FFFBEB;
+  border-radius: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  color: #92400E;
+  box-shadow: 
+    8px 12px 24px rgba(245, 158, 11, 0.14),
+    inset 5px 5px 10px rgba(255, 255, 255, 0.95),
+    inset -5px -5px 12px rgba(245, 158, 11, 0.16);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.clay-card-amber-puffy-dark {
+  background: #451A03;
+  border-radius: 28px;
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  color: #FBBF24;
+  box-shadow: 
+    8px 12px 24px rgba(0, 0, 0, 0.3),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.12),
+    inset -4px -4px 10px rgba(0, 0, 0, 0.5);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.clay-card-rose-puffy {
+  background: #FFF5F5;
+  border-radius: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  color: #9B1C1C;
+  box-shadow: 
+    8px 12px 24px rgba(244, 63, 94, 0.14),
+    inset 5px 5px 10px rgba(255, 255, 255, 0.95),
+    inset -5px -5px 12px rgba(244, 63, 94, 0.16);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.clay-card-rose-puffy-dark {
+  background: #4C0519;
+  border-radius: 28px;
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  color: #FDA4AF;
+  box-shadow: 
+    8px 12px 24px rgba(0, 0, 0, 0.3),
+    inset 4px 4px 10px rgba(255, 255, 255, 0.12),
+    inset -4px -4px 10px rgba(0, 0, 0, 0.5);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Inset area styles */
+.clay-inset-light {
+  background: #F1F5F9;
+  border-radius: 24px;
+  box-shadow: 
+    inset 4px 4px 10px rgba(100, 116, 139, 0.16), 
+    inset -4px -4px 10px rgba(255, 255, 255, 0.95);
+}
+
+.clay-inset-dark {
+  background: #090D16;
+  border-radius: 24px;
+  box-shadow: 
+    inset 4px 4px 10px rgba(0, 0, 0, 0.45), 
+    inset -2px -2px 8px rgba(255, 255, 255, 0.02);
+}
+
+/* Glass interactive items */
+.glass-bubble {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-bubble-selected {
+  background: rgba(20, 184, 166, 0.2);
+  border: 1px solid rgba(20, 184, 166, 0.4);
+}
+
+/* Keyframe for floating icons and cards */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Pulse effects for status badges */
+@keyframes softPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 2.5s ease-in-out infinite;
+}
+
+/* Hide scrollbar defaults */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Active buttons */
+.clay-btn {
+  border-radius: 16px;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clay-btn:active {
+  transform: translateY(1px);
+}
